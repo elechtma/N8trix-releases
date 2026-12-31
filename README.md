@@ -1,18 +1,22 @@
 # N8trix Clock
 
-[Install N8trix on a new board](https://elechtma.github.io/N8trix-releases/) · [Download 1.5.58 and media v10](https://github.com/elechtma/N8trix-releases/releases/tag/v1.5.58) · [All releases](https://github.com/elechtma/N8trix-releases/releases) · [Update an existing clock](#update-an-existing-clock)
+[Install N8trix on a new board](https://elechtma.github.io/N8trix-releases/) · [Download 1.5.59 and media v10](https://github.com/elechtma/N8trix-releases/releases/tag/v1.5.59) · [All releases](https://github.com/elechtma/N8trix-releases/releases) · [Update an existing clock](#update-an-existing-clock)
 
 This public prerelease uses a 16 MHz panel bus and a 100 Hz minimum refresh. The driver calculates about 118 Hz on a single 64 × 64 panel. Check the timing profile before updating a clock that uses different settings.
 
-## What’s new in 1.5.58
+## What’s new in 1.5.59
 
 New boards can use [Install N8trix](https://elechtma.github.io/N8trix-releases/) in Chrome or Edge on a computer. The Wi-Fi and setup steps work on a phone or computer. The browser installer is a preview. Its USB erase, write, restart and Wi-Fi handoff still need validation on a blank physical board. Use the [combined update](#update-an-existing-clock) for a working clock to preserve settings and media.
 
-Media v10 refreshes Purim, Tu BiShvat, the Passover Seder, Rosh Hashanah and Sukkot. The firmware draws a new Hanukkah animation. Calendar messages can run without downloading artwork.
+Adding Canadian holidays or connecting Hebcal saves your calendar first, then installs the artwork automatically. Messages stay enabled if the transfer stops. Choose **Retry artwork** beside the calendar to finish. Existing calendars, characters and GIF rotation choices carry over. Media stays at v10.
 
-**Animations → GIFs → Keep the next 45 days of holiday GIFs** has a switch for each connected calendar. It starts checked in the first artwork download prompt. Existing full libraries stay as they are until you enable it. The clock checks at **3 am local time**, on startup, and after changes. It includes today and the next 44 local dates, allowing for holidays that begin the previous evening. It keeps a copy for two extra days after a holiday. If the clock is busy, maintenance waits for the clock face. Failed downloads and space shortages get another check in about 15 minutes.
+**Smart holiday GIF storage** saves space by keeping upcoming GIFs on the clock and making the rest available online. It runs automatically for installed calendars. Under **Settings → Connections**, open **Canadian holidays** or **Hebcal subscription** for details.
 
-**Show on clock** uses the installed file first, then a verified copy in temporary memory. For an online holiday GIF, the clock downloads it on demand. Keep the preview open until playback starts. If space is tight, today’s GIFs can play from temporary memory. A restart clears that memory, so another download may be needed. **Keep offline** requests a permanent copy when space permits. Check for **On clock** before going offline. To restore a full pack, turn off the 45-day switch and download the artwork again under **Settings → Connections**. Regular GIFs, personal files, characters and the weekly Shabbat GIF stay local.
+The clock checks at **3 am local time**, on startup and after calendar changes. It covers today and the next 44 local dates, allowing for holidays that begin the previous evening. The clock keeps GIFs for two extra days, then checks that an online copy is available before freeing space. If the clock is busy, maintenance waits for the clock face. Failed downloads and space shortages get another check in about 15 minutes.
+
+**Show on clock** uses an installed file or a verified copy in temporary memory. An online GIF takes a few seconds to download the first time. Restarting clears temporary memory. Regular GIFs, personal files, characters and the weekly Shabbat GIF stay local.
+
+To save a holiday GIF year-round, open **Animations → GIFs**, choose the GIF and select **Keep local**. Wait for **On clock** before going offline. Saving every GIF can fill the clock quickly. Clear **Keep local** to return a GIF to automatic storage.
 
 Look for the storage icon below each GIF.
 
@@ -37,7 +41,7 @@ On a computer, connect the ESP32-S3 N16R8 with a USB **data** cable. Use Chrome 
 2. Wait for verification. If necessary tap RESET. The clock comes with 23 starter GIFs.
 3. On a Wi-Fi–enabled computer, choose **N8trix Setup** in Wi-Fi settings. Enter the 10-character temporary password shown in green below the QR code. You can also scan the first QR code on a phone to join. Stay connected if you see “No internet”. Open [192.168.4.1](http://192.168.4.1) or scan the next QR code. Select your home 2.4 GHz network and enter **your home Wi-Fi password**.
 4. Rejoin your home Wi-Fi and open [n8trix.local/setup](http://n8trix.local/setup). You can also use the home address or QR code shown on the panel for two minutes. Pick a city for time and weather. If you’re near the clock, you can tap **Use my location**, allow one reading and confirm the coordinates. You can also enter them manually. Tap **Continue** and choose a display. Bookmark [n8trix.local](http://n8trix.local/) when you finish. If the name doesn’t open on your network, use the IP address shown on your phone.
-5. Optional holiday animation downloads are available during setup or later. Messages work without them. Choose **Download** or **Later** for each pack. Both are also available in **Settings → Connections**. Individual days and moments of silence are in Calendar.
+5. Choose either calendar, both or neither. Enable Canadian holidays or connect Hebcal during setup or later under **Settings → Connections**. Keep the page open until the artwork is installed. Choose individual days and moments of silence in Calendar.
 
 You can change your choice later under **Settings → Weather location**. The clock saves the coordinates and uses them for weather requests. The optional location page needs internet access. City selection and manual entry work offline.
 
@@ -45,10 +49,10 @@ If you can’t identify your board in the browser’s device list after clicking
 
 ### Manual installation for advanced users
 
-The browser installer handles this automatically. For command-line installation on a new board, download the [complete factory file](https://elechtma.github.io/N8trix-releases/N8trix-1.5.58-factory.bin) and compare it to the [SHA-256 checksum](https://elechtma.github.io/N8trix-releases/factory.sha256). **This erases the entire board.** The address `0x0` means the start of flash memory because this single file contains the entire installation. Replace `PORT` with the board’s serial device name when using [Espressif esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/basic-commands.html).
+The browser installer handles this automatically. For command-line installation on a new board, download the [complete factory file](https://elechtma.github.io/N8trix-releases/N8trix-1.5.59-factory.bin) and compare it to the [SHA-256 checksum](https://elechtma.github.io/N8trix-releases/factory.sha256). **This erases the entire board.** The address `0x0` means the start of flash memory because this single file contains the entire installation. Replace `PORT` with the board’s serial device name when using [Espressif esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/basic-commands.html).
 
 ```sh
-esptool --chip esp32s3 --port PORT write-flash 0x0 N8trix-1.5.58-factory.bin
+esptool --chip esp32s3 --port PORT write-flash 0x0 N8trix-1.5.59-factory.bin
 ```
 
 ### Default panel connections
@@ -70,11 +74,11 @@ Keep using your current address. Updates preserve existing bookmarks and Home As
 
 Save a backup first. These files expect the 16 MB N8trix dual-slot layout. Keep the web page open through the restart.
 
-**Recent clocks including 1.5.57** — Go to **Settings → Device maintenance → Storage → Update firmware and media**. Choose the [combined update](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.58/N8trix-1.5.58.dfupdate). Earlier versions call this **Update GIF library**. Include the holiday packs you use. Wait for verification and reload the dashboard. Turn on the 45-day switches under **Animations → GIFs** if you want to move older holiday GIFs online.
+**Recent clocks including 1.5.58** — Go to **Settings → Device maintenance → Storage → Update firmware and media**. Choose the [combined update](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.59/N8trix-1.5.59.dfupdate). Earlier versions call this **Update GIF library**. Include the holiday packs you use. Wait for verification and reload the dashboard. On 1.5.58 with current media v10 you can also use just the application update.
 
-**Older clocks without combined updates** — Under **Device maintenance → Firmware**, install the [application update](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.58/N8trix-1.5.58-update.bin). Reload after the restart, check for version 1.5.58, then use the media updater with [media v10](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.58/N8trix-media-v10.dfmedia).
+**Older clocks without combined updates** — Under **Device maintenance → Firmware**, install the [application update](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.59/N8trix-1.5.59-update.bin). Reload after the restart, check for version 1.5.59, then use the media updater with [media v10](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.59/N8trix-media-v10.dfmedia).
 
-**Home Assistant** — Download the [dashboard archive](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.58/N8trix-1.5.58-Home-Assistant.zip). On an existing 1.5.57 installation, replace just the control card and update its resource URL as described in the archive. Integration 0.1.9 and the preview module are unchanged.
+**Home Assistant** — Download the [dashboard archive](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.59/N8trix-1.5.59-Home-Assistant.zip). On an existing 1.5.57 or 1.5.58 installation, replace just the control card and update its resource URL as described in the archive. Integration 0.1.9 and the preview module are unchanged.
 
 | Download | Where to use it |
 | --- | --- |
