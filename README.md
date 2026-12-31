@@ -1,10 +1,29 @@
 # N8trix Clock
 
-[Download 1.5.57 and media v9](https://github.com/elechtma/N8trix-releases/releases/tag/v1.5.57) · [All releases](https://github.com/elechtma/N8trix-releases/releases) · [Update an existing clock](#update-an-existing-clock)
+[Install N8trix on a new board](https://elechtma.github.io/N8trix-releases/) · [Download 1.5.58 and media v10](https://github.com/elechtma/N8trix-releases/releases/tag/v1.5.58) · [All releases](https://github.com/elechtma/N8trix-releases/releases) · [Update an existing clock](#update-an-existing-clock)
 
 This public prerelease uses a 16 MHz panel bus and a 100 Hz minimum refresh. The driver calculates about 118 Hz on a single 64 × 64 panel. Check the timing profile before updating a clock that uses different settings.
 
-## What’s new in 1.5.57
+## What’s new in 1.5.58
+
+New boards can use [Install N8trix](https://elechtma.github.io/N8trix-releases/) in Chrome or Edge on a computer. The Wi-Fi and setup steps work on a phone or computer. The browser installer is a preview. Its USB erase, write, restart and Wi-Fi handoff still need validation on a blank physical board. Use the [combined update](#update-an-existing-clock) for a working clock to preserve settings and media.
+
+Media v10 refreshes Purim, Tu BiShvat, the Passover Seder, Rosh Hashanah and Sukkot. The firmware draws a new Hanukkah animation. Calendar messages can run without downloading artwork.
+
+**Animations → GIFs → Keep the next 45 days of holiday GIFs** has a switch for each connected calendar. It starts checked in the first artwork download prompt. Existing full libraries stay as they are until you enable it. The clock checks at **3 am local time**, on startup, and after changes. It includes today and the next 44 local dates, allowing for holidays that begin the previous evening. It keeps a copy for two extra days after a holiday. If the clock is busy, maintenance waits for the clock face. Failed downloads and space shortages get another check in about 15 minutes.
+
+**Show on clock** uses the installed file first, then a verified copy in temporary memory. For an online holiday GIF, the clock downloads it on demand. Keep the preview open until playback starts. If space is tight, today’s GIFs can play from temporary memory. A restart clears that memory, so another download may be needed. **Keep offline** requests a permanent copy when space permits. Check for **On clock** before going offline. To restore a full pack, turn off the 45-day switch and download the artwork again under **Settings → Connections**. Regular GIFs, personal files, characters and the weekly Shabbat GIF stay local.
+
+Look for the storage icon below each GIF.
+
+| Label | What it means |
+| --- | --- |
+| On clock | Saved locally and available after a restart. |
+| In memory | Temporarily available until restart or until space is needed. |
+| Online | The clock needs internet access to play this GIF. |
+| Built in | The firmware draws this animation. |
+
+## Clock faces
 
 Choose **Classic**, **Kids**, **Toronto Skyline** or **Shuffle daily** under Display. New clocks start on Classic with a large time display, date, seconds bar and local weather. An existing Classic selection is preserved as Kids. Both previous Toronto selections use Toronto Skyline.
 
@@ -12,23 +31,25 @@ Under **Animations → GIFs**, each face has separate **Regular** and **Holidays
 
 ## First install on a blank board
 
-You need an ESP32-S3 with 16 MB flash and octal PSRAM, such as an N16R8, a 64 × 64 HUB75E panel with 1/32 scan and a USB data cable. A factory image includes the bootloader, partition table, firmware and starter artwork. You can set up the clock without a GitHub account, Arduino IDE or Home Assistant.
+On a computer, connect the ESP32-S3 N16R8 with a USB **data** cable. Use Chrome or Edge to open [Install N8trix](https://elechtma.github.io/N8trix-releases/). Check the listing for a 64 × 64 HUB75E panel with **1/32 scan**. The panel lights two rows at a time, cycling through 32 pairs to show all 64 rows. This is a hardware specification. There’s nothing to configure. Check the wiring below.
 
-**Writing a factory image replaces the whole flash, including saved settings and media.** If you already have a working N8trix clock, use the [update instructions](#update-an-existing-clock).
+1. Click **Install N8trix** and choose the board from the browser’s device list. Click **Connect** and confirm the erase when prompted. **This replaces all software, settings and media on that board.** Existing clocks should use [the updater](#update-an-existing-clock).
+2. Wait for verification. If necessary tap RESET. The clock comes with 23 starter GIFs.
+3. On a Wi-Fi–enabled computer, choose **N8trix Setup** in Wi-Fi settings. Enter the 10-character temporary password shown in green below the QR code. You can also scan the first QR code on a phone to join. Stay connected if you see “No internet”. Open [192.168.4.1](http://192.168.4.1) or scan the next QR code. Select your home 2.4 GHz network and enter **your home Wi-Fi password**.
+4. Rejoin your home Wi-Fi and open [n8trix.local/setup](http://n8trix.local/setup). You can also use the home address or QR code shown on the panel for two minutes. Pick a city for time and weather. If you’re near the clock, you can tap **Use my location**, allow one reading and confirm the coordinates. You can also enter them manually. Tap **Continue** and choose a display. Bookmark [n8trix.local](http://n8trix.local/) when you finish. If the name doesn’t open on your network, use the IP address shown on your phone.
+5. Optional holiday animation downloads are available during setup or later. Messages work without them. Choose **Download** or **Later** for each pack. Both are also available in **Settings → Connections**. Individual days and moments of silence are in Calendar.
 
-1. Download the [standard factory image](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.57/N8trix-1.5.57-factory-standard.bin) and [SHA256SUMS](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.57/SHA256SUMS). Compare the SHA-256 digest for the file you chose. The standard image has 24 GIFs. The optional [Jewish holidays edition](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.57/N8trix-1.5.57-factory-with-jewish-holidays.bin) includes 51 GIFs and ten character packs. Both contain the same application.
-2. Connect the board to a computer over USB. Install [Espressif esptool 5](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/installation.html). Open a terminal in the download folder. Replace `PORT` below with the board’s serial port, for example `COM5` on Windows or `/dev/cu.usbmodem101` on macOS. Substitute the other filename if you chose the holiday edition.
+You can change your choice later under **Settings → Weather location**. The clock saves the coordinates and uses them for weather requests. The optional location page needs internet access. City selection and manual entry work offline.
 
-   ```sh
-   esptool --chip esp32s3 --port PORT write-flash 0x0 N8trix-1.5.57-factory-standard.bin
-   ```
+If you can’t identify your board in the browser’s device list after clicking **Install N8trix**, unplug it and reconnect it before installation. Select the entry that disappears and returns. If it never appears, try a USB data cable, close other apps using the board, then hold BOOT, tap RESET and release BOOT. [Espressif’s USB connection guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/establish-serial-connection.html) covers additional troubleshooting.
 
-3. Wait for verification to finish, then reset the board if necessary. If the board will not connect, hold **BOOT**, tap **RESET**, release **BOOT** and check the port again. See [Espressif’s flashing guide](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/basic-commands.html).
-4. Scan the QR code on the panel to join the clock’s temporary **DigiFrame** Wi-Fi network. The manual password is `digiframe123`. Once connected, the panel changes the QR code to open [the clock’s setup page](http://192.168.4.1). Stay connected even if the phone reports no internet.
-5. In **Settings → Wi-Fi**, enter the home network name and password and choose **Save & connect**. Use a 2.4 GHz network. Rejoin your home Wi-Fi and open [digiframe.local](http://digiframe.local) or the clock’s IP address from the router.
-6. Set the time zone, weather location and day and night brightness. Optional holiday artwork is available in the media pack. Home Assistant is optional.
+### Manual installation for advanced users
 
-The QR codes work locally after the board has firmware. They join Wi-Fi and open setup. Version 1.5.57 uses manual firmware updates from the downloads above.
+The browser installer handles this automatically. For command-line installation on a new board, download the [complete factory file](https://elechtma.github.io/N8trix-releases/N8trix-1.5.58-factory.bin) and compare it to the [SHA-256 checksum](https://elechtma.github.io/N8trix-releases/factory.sha256). **This erases the entire board.** The address `0x0` means the start of flash memory because this single file contains the entire installation. Replace `PORT` with the board’s serial device name when using [Espressif esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/basic-commands.html).
+
+```sh
+esptool --chip esp32s3 --port PORT write-flash 0x0 N8trix-1.5.58-factory.bin
+```
 
 ### Default panel connections
 
@@ -41,29 +62,31 @@ The following GPIO numbers match the factory firmware. Use the panel’s **IN** 
 | A, B, C, D, E | 18, 8, 9, 10, 42 |
 | LAT, OE, CLK | 40, 2, 41 |
 
-For a blank panel, join the hotspot manually and check **Settings → Device maintenance → Panel wiring** for your adapter and driver. Confirm a working trial before it expires.
+If the panel is blank, check the power supply and cable orientation against the default wiring before setup. The Wi-Fi code on the panel contains the temporary password.
 
 ## Update an existing clock
 
+Keep using your current address. Updates preserve existing bookmarks and Home Assistant connections, including `digiframe.local` on older clocks.
+
 Save a backup first. These files expect the 16 MB N8trix dual-slot layout. Keep the web page open through the restart.
 
-**Upgrading from 1.5.56 with current media v9** — Install the [firmware application](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.57/N8trix-1.5.57-update.bin) in **Device maintenance → Firmware → Install a .bin by hand**. Media v9 is unchanged. For Home Assistant, follow the [dashboard and integration 0.1.9 instructions in the archive](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.57/N8trix-1.5.57-Home-Assistant.zip).
+**Recent clocks including 1.5.57** — Go to **Settings → Device maintenance → Storage → Update firmware and media**. Choose the [combined update](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.58/N8trix-1.5.58.dfupdate). Earlier versions call this **Update GIF library**. Include the holiday packs you use. Wait for verification and reload the dashboard. Turn on the 45-day switches under **Animations → GIFs** if you want to move older holiday GIFs online.
 
-**Coming from the public 1.5.42 build** — In **Settings → Device maintenance → Firmware → Install a .bin by hand**, select [the application update](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.57/N8trix-1.5.57-update.bin). After restart, reload the page, verify 1.5.57, then install [media v9](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.57/N8trix-media-v9.dfmedia) in the updated media installer. This lets you choose the new optional packs.
+**Older clocks without combined updates** — Under **Device maintenance → Firmware**, install the [application update](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.58/N8trix-1.5.58-update.bin). Reload after the restart, check for version 1.5.58, then use the media updater with [media v10](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.58/N8trix-media-v10.dfmedia).
 
-**Recent clocks with a matching panel profile** — Open **Settings → Device maintenance → Storage → Update firmware and media** and select the [combined update](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.57/N8trix-1.5.57.dfupdate). Earlier versions call this **Update GIF library**.
+**Home Assistant** — Download the [dashboard archive](https://github.com/elechtma/N8trix-releases/releases/download/v1.5.58/N8trix-1.5.58-Home-Assistant.zip). On an existing 1.5.57 installation, replace just the control card and update its resource URL as described in the archive. Integration 0.1.9 and the preview module are unchanged.
 
 | Download | Where to use it |
 | --- | --- |
 | `.dfupdate` | Choose this file in the updater for the firmware and matching media together. |
 | `.dfmedia` | Choose this file in the updater for media only. Match the pack to the installed firmware. |
 | `-update.bin` | For firmware only, open **Device maintenance → Firmware → Install a .bin by hand**. |
-| `-factory-*.bin` | Use USB for a new board or an intentional reset. **Factory images erase settings and media.** |
+| `-factory.bin` | Use USB for a new board or an intentional reset. **Factory images erase settings and media.** |
 | `-Home-Assistant.zip` | Follow the included setup instructions to update the dashboard and refresh cached scripts. |
 | `-animations.html` | Open the offline preview library in a browser. |
 
 The media installer keeps edited files. Leave **Restore previously deleted stock GIFs** unchecked to preserve removals. Depending on the release, you can select Canadian and Jewish holiday artwork separately.
 
-This repository is for compiled releases. [Browser previews](https://github.com/elechtma/N8trix-media) are hosted separately. The device plays its installed media locally.
+This repository is for compiled releases. [Browser previews](https://github.com/elechtma/N8trix-media) are hosted separately. The clock can also retrieve verified seasonal GIFs on demand.
 
 N8trix is based on [DigiFrame by Manohar C](https://github.com/manoharc07/DigiFrame). Use is noncommercial under the [upstream licence and required notice](UPSTREAM.md). See also the [included library notices](NOTICES.md). Third-party assets retain their own licences.

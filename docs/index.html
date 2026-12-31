@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Install N8trix</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09101b;color:#f3f6fb;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+main{max-width:940px;padding:0 30px;margin:auto}nav,footer{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:12px}
+nav{border-bottom:1px solid #25364b}a{color:#93e7d3;text-underline-offset:4px}nav a,footer,footer a{font-size:14px;color:#a7bbce}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}.logo span,em{color:#84ebce;font-style:normal}
+section{display:grid;grid-template-columns:1.26fr 1fr;gap:36px;align-items:center;padding:62px 0 42px}h1{font-size:clamp(36px,5vw,56px);letter-spacing:-2px;line-height:1.06;margin:16px 0 20px}p{color:#b8c7d9;margin:8px 0 16px}
+small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1px;color:#9bc0cf}button,.primary{cursor:pointer;background:#87eccf;color:#092e2a;border:0;padding:14px 22px;border-radius:13px;line-height:1.4;text-decoration:none;display:inline-block;font:700 17px system-ui;margin:6px 6px 6px 0}button:disabled{opacity:.6;cursor:default}
+button.alt{color:white;background:#26374f}figure{margin:0 auto;text-align:center}figure img{display:block;width:100%;image-rendering:pixelated;border-radius:6px}.panel{box-shadow:0 30px 36px #010913,0 0 70px #4d92ac22;padding:16px;border:1px solid #394a5e;border-bottom:6px solid #19202b;background:#101721;border-radius:22px;width:min(31vw,295px);transform:rotate(3deg)}figcaption{margin-top:25px;color:#91a7c2;font-size:14px}
+#status{font-size:15px;color:#ffda9b}#handoff a{overflow-wrap:anywhere}#handoff{background:#122235;border-radius:17px;padding:20px;margin-bottom:16px}h2{font-size:22px;line-height:1.25;margin:0 0 12px}
+progress{width:100%;accent-color:#8af2cf}details{padding:15px 0;border-top:1px solid #25364b}summary{cursor:pointer;font-weight:600}details ul,details ol{padding-left:1.35em;color:#b8c7d9}details li{padding-left:4px}details p:last-child{margin-bottom:5px}
+dialog{background:#152238;color:white;padding:25px;border:1px solid #4e647c;border-radius:18px;width:min(400px,92%)}dialog::backdrop{background:#010614b8}dialog label{display:block;margin:18px 0}input{accent-color:#8dedcf}code{overflow-wrap:anywhere}li{margin:10px 0}b{color:white}[hidden]{display:none!important}
+@media(max-width:660px){main{padding:0 20px}section{display:flex;flex-direction:column-reverse;gap:18px;padding:26px 0 12px}figure{margin:auto}.panel{width:160px;padding:9px;border-radius:15px}figcaption{display:none}h1{margin:8px 0 12px}footer{flex-wrap:wrap}}
+</style>
+<main><nav><div class=logo>N<span>8</span>trix</div><a id=existing href="https://github.com/elechtma/N8trix-releases#update-an-existing-clock">Updating an existing clock?</a></nav>
+<section><div><small>FIRST INSTALL &nbsp; / &nbsp; ESP32-S3 N16R8</small>
+<h1>Bring your clock<br>to life.</h1>
+<p>Plug your clock into your computer with a USB data cable. Open this page in Chrome or Edge. After installation, continue on this computer or use a phone.</p>
+<button id=install disabled>Install N8trix</button>
+<p id=status role=status>Checking browser support…</p><progress hidden max=100 value=0></progress>
+<p id=warning>Preview installer for new boards. Physical USB setup is still being tested. Installing erases everything on the board you select, including settings and GIFs.</p>
+</div><figure><div class=panel><img src="classic.png" width=64 style="height:auto" alt="Classic clock face showing the date, time and weather"></div><figcaption>Classic &nbsp;·&nbsp; 64 × 64 LED panel</figcaption></figure></section>
+<div id=handoff hidden><h2>Connect your clock to Wi-Fi</h2><ol>
+<li><b>On a computer</b>, open Wi-Fi settings and join <b>N8trix Setup</b>. Enter the 10-character temporary password shown in green below the QR code.<br><b>On a phone</b>, scan the first QR code to join instead.</li>
+<li>Stay connected even if you see “No internet”. Open <a href="http://192.168.4.1/" target=_blank rel="noopener noreferrer">http://192.168.4.1</a> or scan the next QR code. Choose your home 2.4 GHz Wi-Fi and enter <b>your home Wi-Fi password</b>.</li>
+<li>Rejoin your home Wi-Fi. Open <a href="http://n8trix.local/setup" target=_blank rel="noopener noreferrer">http://n8trix.local/setup</a> to finish setup. You can also type the home address shown on the clock or scan its new QR code.</li>
+</ol></div>
+<details><summary>What do I need?</summary>
+<ul>
+<li>An <b>ESP32-S3 N16R8</b> board wired to a <b>64 × 64 HUB75E LED panel</b>. Look for “1/32 scan” in the panel listing. It means the panel lights two rows at a time. There’s nothing to adjust.</li>
+<li>A <b>5 V power supply</b> rated for your panel. Power the panel directly from that supply.</li>
+<li>A computer running <b>Chrome or Edge</b> and a <b>USB data cable</b>. If your computer doesn’t have Wi-Fi, use a phone for the Wi-Fi step.</li>
+</ul></details>
+<details><summary>Why isn’t my board in the browser’s device list?</summary>
+<p>Click <b>Install N8trix</b> to open the device list in Chrome or Edge. Your board may appear as a USB serial device.</p>
+<ol>
+<li>Before installing, unplug the board and plug it back in. Look for the entry that disappears and returns.</li>
+<li>If nothing appears, try a cable that can transfer data. Some USB cables only charge. Close any other app connected to the board.</li>
+<li>Still missing? Hold <b>BOOT</b> on the board, tap <b>RESET</b>, then release <b>BOOT</b>. Click <b>Install N8trix</b> again.</li>
+</ol></details>
+<details><summary>What gets installed?</summary>
+<p id=version></p>
+<p>Choose Classic, Kids or Toronto Skyline, or let Shuffle daily pick a face each day.</p>
+<p>Optional holiday animation downloads are available during setup or later in Settings. Holiday messages work without them.</p>
+</details>
+<footer><span>N8trix Clock</span><a href="licenses.txt">USB software credits</a></footer>
+<dialog id=approve><h2>Erase this board and install?</h2><p>We found a compatible ESP32-S3. Installing N8trix will erase the software, Wi-Fi settings and GIFs on this board.</p>
+<form method=dialog><button class=alt value=cancel autofocus>Cancel</button><button value=install>Erase and install</button></form></dialog>
+</main><script type=module src="./install.js"></script></html>
